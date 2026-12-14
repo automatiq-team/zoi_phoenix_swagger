@@ -62,6 +62,76 @@ defmodule ZoiPhoenixSwagger.SchemaDefinitionTest do
       assert expected == ZoiPhoenixSwagger.schema_definition(zoi_schema)
     end
 
+    test "handles a nullable string with a max length" do
+      zoi_schema =
+        Zoi.map(%{
+          label: Zoi.string(max_length: 50) |> Zoi.nullable() |> Zoi.optional()
+        })
+
+      expected =
+        swagger_schema do
+          properties do
+            label(:string, nil, maxLength: 50, "x-nullable": true)
+          end
+        end
+
+      assert expected == ZoiPhoenixSwagger.schema_definition(zoi_schema)
+    end
+
+    # Zoi drops a description set on the inner type when it wraps it in nullable,
+    # so the description goes on Zoi.nullable/2.
+    test "keeps the description of a nullable field" do
+      zoi_schema =
+        Zoi.map(%{
+          note: Zoi.nullable(Zoi.string(), description: "Free-text note")
+        })
+
+      expected =
+        swagger_schema do
+          properties do
+            note(:string, "Free-text note", required: true, "x-nullable": true)
+          end
+        end
+
+      assert expected == ZoiPhoenixSwagger.schema_definition(zoi_schema)
+    end
+
+    test "handles string length and pattern constraints" do
+      zoi_schema =
+        Zoi.map(%{
+          code: Zoi.string(min_length: 2, max_length: 8) |> Zoi.regex(~r/^[A-Z]+$/)
+        })
+
+      expected =
+        swagger_schema do
+          properties do
+            code(:string, nil, required: true, minLength: 2, maxLength: 8, pattern: "^[A-Z]+$")
+          end
+        end
+
+      assert expected == ZoiPhoenixSwagger.schema_definition(zoi_schema)
+    end
+
+    test "handles a nullable nested object" do
+      zoi_schema =
+        Zoi.map(%{
+          address: Zoi.map(%{city: Zoi.string()}) |> Zoi.nullable()
+        })
+
+      assert %{
+               "type" => "object",
+               "required" => ["address"],
+               "properties" => %{
+                 "address" => %{
+                   "type" => "object",
+                   "x-nullable" => true,
+                   "required" => ["city"],
+                   "properties" => %{"city" => %{"type" => "string"}}
+                 }
+               }
+             } == ZoiPhoenixSwagger.schema_definition(zoi_schema)
+    end
+
     test "handles optional fields" do
       zoi_schema =
         Zoi.map(%{
