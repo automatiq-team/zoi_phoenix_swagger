@@ -257,14 +257,38 @@ defmodule ZoiPhoenixSwagger do
     |> maybe_add_schema_field(:example, prop_schema[:example])
   end
 
+  # Convert a single property to Schema struct - nullable type.
+  # Zoi.nullable/1 renders as `anyOf: [%{type: :null}, inner]`. Swagger 2.0 has no
+  # `anyOf`, so document the inner type and flag it with `x-nullable`. Metadata on
+  # the outer schema (description, example) wins over the inner one. Any other
+  # `anyOf` (a union of several non-null types) has no single Swagger type and
+  # falls through to the primitive clause, as before.
+  defp convert_to_schema(%{anyOf: variants} = prop_schema) do
+    case Enum.reject(variants, &(&1 == %{type: :null})) do
+      [inner] when length(variants) == 2 ->
+        inner
+        |> Map.merge(Map.delete(prop_schema, :anyOf))
+        |> convert_to_schema()
+        |> Map.put(:"x-nullable", true)
+
+      _other ->
+        convert_primitive(prop_schema)
+    end
+  end
+
+  defp convert_to_schema(prop_schema), do: convert_primitive(prop_schema)
+
   # Convert a single property to Schema struct - primitive type
-  defp convert_to_schema(prop_schema) do
+  defp convert_primitive(prop_schema) do
     %Schema{type: prop_schema[:type]}
     |> maybe_add_schema_field(:description, prop_schema[:description])
     |> maybe_add_schema_field(:enum, prop_schema[:enum])
     |> maybe_add_schema_field(:format, prop_schema[:format])
     |> maybe_add_schema_field(:default, prop_schema[:default])
     |> maybe_add_schema_field(:example, prop_schema[:example])
+    |> maybe_add_schema_field(:maxLength, prop_schema[:maxLength])
+    |> maybe_add_schema_field(:minLength, prop_schema[:minLength])
+    |> maybe_add_schema_field(:pattern, prop_schema[:pattern])
   end
 
   defp maybe_add_schema_field(schema, _key, nil), do: schema
