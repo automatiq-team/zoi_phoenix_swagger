@@ -20,7 +20,7 @@ Add `zoi_phoenix_swagger` to your list of dependencies in `mix.exs`:
 ```elixir
 def deps do
   [
-    {:zoi_phoenix_swagger, "~> 0.1.0"}
+    {:zoi_phoenix_swagger, "~> 0.2.0"}
   ]
 end
 ```
