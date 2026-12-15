@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-15
+
 ### Fixed
 
 - The `parameters/2` typespec no longer references the undefined `PhoenixSwagger.Path.PathObject.t()` type, so the docs build without warnings.
@@ -51,6 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Field descriptions and examples propagated to the Swagger spec.
 - `ZoiPhoenixSwagger.schema_definition/1` for generating JSON body parameter schema definitions.
 
+[0.2.1]: https://github.com/nirev/zoi_phoenix_swagger/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/nirev/zoi_phoenix_swagger/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/nirev/zoi_phoenix_swagger/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/nirev/zoi_phoenix_swagger/compare/v0.1.0...v0.1.1
