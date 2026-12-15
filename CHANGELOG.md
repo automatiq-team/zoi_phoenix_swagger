@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-15
+
 ### Added
 
 - Body schema definitions (`schema_definition/1`) document `Zoi.nullable/1` fields as the inner type with `x-nullable: true`. Before this they were untyped. String properties also carry `maxLength`, `minLength` and `pattern`. Query and path parameters are unchanged.
@@ -45,7 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Field descriptions and examples propagated to the Swagger spec.
 - `ZoiPhoenixSwagger.schema_definition/1` for generating JSON body parameter schema definitions.
 
-[Unreleased]: https://github.com/nirev/zoi_phoenix_swagger/compare/v0.1.2...HEAD
+[0.2.0]: https://github.com/nirev/zoi_phoenix_swagger/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/nirev/zoi_phoenix_swagger/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/nirev/zoi_phoenix_swagger/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/nirev/zoi_phoenix_swagger/releases/tag/v0.1.0
