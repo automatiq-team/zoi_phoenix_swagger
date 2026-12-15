@@ -21,7 +21,7 @@ defmodule ZoiPhoenixSwagger do
 
   The phoenix_swagger macro automatically injects path_object as first argument.
   """
-  @spec parameters(PathObject.t(), Zoi.schema()) :: PathObject.t()
+  @spec parameters(%PathObject{}, Zoi.schema()) :: %PathObject{}
   def parameters(path_object, zoi_schema) do
     json_schema = zoi_schema |> Zoi.to_json_schema() |> infer_enum_types()
     metadata_map = extract_metadata(zoi_schema)
