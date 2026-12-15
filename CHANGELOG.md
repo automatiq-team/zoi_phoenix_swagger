@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The `parameters/2` typespec no longer references the undefined `PhoenixSwagger.Path.PathObject.t()` type, so the docs build without warnings.
+
 ## [0.2.0] - 2026-12-15
 
 ### Added
