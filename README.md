@@ -1,5 +1,9 @@
 # ZoiPhoenixSwagger
 
+[![CI](https://github.com/nirev/zoi_phoenix_swagger/actions/workflows/ci.yml/badge.svg)](https://github.com/nirev/zoi_phoenix_swagger/actions/workflows/ci.yml)
+[![Hex.pm](https://img.shields.io/hexpm/v/zoi_phoenix_swagger)](https://hex.pm/packages/zoi_phoenix_swagger)
+[![HexDocs.pm](https://img.shields.io/badge/Docs-HexDocs-blue)](https://hexdocs.pm/zoi_phoenix_swagger)
+
 Integration library between [Zoi](https://github.com/phcurado/zoi) and [Phoenix Swagger](https://github.com/xerions/phoenix_swagger) for automatic parameter validation and OpenAPI documentation generation.
 
 ## Overview
@@ -20,7 +24,7 @@ Add `zoi_phoenix_swagger` to your list of dependencies in `mix.exs`:
 ```elixir
 def deps do
   [
-    {:zoi_phoenix_swagger, "~> 0.1.0"}
+    {:zoi_phoenix_swagger, "~> 0.2.0"}
   ]
 end
 ```
